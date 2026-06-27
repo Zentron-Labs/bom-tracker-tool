@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BOM Assembly Tracker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -19,14 +20,14 @@
             <form id="login-form" class="auth-form">
                 <h2>Login</h2>
                 <div class="auth-field">
-                    <label for="login-username">Username</label>
+                    <label for="login-username"><i class="fa fa-user"></i> Username</label>
                     <input type="text" id="login-username" placeholder="e.g. rahul" required autocomplete="username">
                 </div>
                 <div class="auth-field">
-                    <label for="login-password">Password</label>
+                    <label for="login-password"><i class="fa fa-lock"></i> Password</label>
                     <input type="password" id="login-password" placeholder="Enter password" required autocomplete="current-password">
                 </div>
-                <button type="submit" class="auth-btn">Login</button>
+                <button type="submit" class="auth-btn"><i class="fa fa-sign-in-alt"></i> Login</button>
                 <p class="auth-switch">Don't have an account? <a href="#" id="show-signup">Create one</a></p>
             </form>
 
@@ -34,25 +35,25 @@
             <form id="signup-form" class="auth-form" style="display:none;">
                 <h2>Create Account</h2>
                 <div class="auth-field">
-                    <label for="signup-username">Username</label>
+                    <label for="signup-username"><i class="fa fa-user-plus"></i> Username</label>
                     <input type="text" id="signup-username" placeholder="e.g. rahul" required>
                 </div>
                 <div class="auth-field">
-                    <label for="signup-display-name">Display Name</label>
+                    <label for="signup-display-name"><i class="fa fa-id-card"></i> Display Name</label>
                     <input type="text" id="signup-display-name" placeholder="e.g. Rahul Kumar" required>
                 </div>
                 <div class="auth-field">
-                    <label for="signup-password">Password</label>
+                    <label for="signup-password"><i class="fa fa-lock"></i> Password</label>
                     <input type="password" id="signup-password" placeholder="Choose a password" required minlength="4">
                 </div>
                 <div class="auth-field">
-                    <label for="signup-role">Role</label>
+                    <label for="signup-role"><i class="fa fa-users-cog"></i> Role</label>
                     <select id="signup-role">
                         <option value="worker">Worker</option>
                         <option value="manager">Manager</option>
                     </select>
                 </div>
-                <button type="submit" class="auth-btn">Create Account</button>
+                <button type="submit" class="auth-btn"><i class="fa fa-user-plus"></i> Create Account</button>
                 <p class="auth-switch">Already have an account? <a href="#" id="show-login">Login</a></p>
             </form>
 
@@ -66,62 +67,62 @@
             <h1>BOM Assembly Tracker</h1>
             <div class="app-userbar">
                 <span id="user-info" class="user-info" style="display:none;"></span>
-                <button id="logout-btn" class="btn btn-sm btn-secondary" style="display:none;">Logout</button>
+                <button id="logout-btn" class="btn btn-sm btn-secondary" style="display:none;"><i class="fa fa-sign-out-alt"></i> Logout</button>
             </div>
         </div>
 
         <div class="controls">
             <button class="file-upload-btn" onclick="document.getElementById('file-upload').click()">
-                Upload BOM File (CSV, XLSX, PDF)
+                <i class="fa fa-upload"></i> Upload BOM File
             </button>
             <input type="file" id="file-upload" accept=".csv, .xlsx, .pdf" multiple style="position: absolute; opacity: 0; left: -9999px;" />
 
             <button id="export-btn" onclick="exportBOM('all')" disabled>
-                Export All
+                <i class="fa fa-file-export"></i> Export All
             </button>
             <button id="export-assembled-btn" onclick="exportBOM('assembled')" disabled>
-                Export Assembled
+                <i class="fa fa-check-circle"></i> Export Assembled
             </button>
             <button id="export-pending-btn" onclick="exportBOM('pending')" disabled>
-                Export Pending
+                <i class="fa fa-clock"></i> Export Pending
             </button>
             <button id="export-changes-btn" onclick="exportChanges()" disabled>
-                Export Changes (Excel)
+                <i class="fa fa-file-excel"></i> Export Changes
             </button>
 
             <button id="consolidated-export-btn" onclick="exportConsolidatedReport()" class="btn-accent" disabled>
-                Master Report
+                <i class="fa fa-chart-bar"></i> Master Report
             </button>
 
             <button id="quick-share-btn" onclick="copyQuickSummary()" class="btn-accent" disabled>
-                Copy Summary
+                <i class="fa fa-copy"></i> Copy Summary
             </button>
 
             <button class="btn-import" onclick="document.getElementById('import-progress').click()" id="import-progress-btn" disabled>
-                Import Progress
+                <i class="fa fa-file-import"></i> Import Progress
             </button>
             <input type="file" id="import-progress" accept=".bomprogress" style="position: absolute; opacity: 0; left: -9999px;" />
 
             <button id="export-snapshot-btn" onclick="exportProgressSnapshot()" class="btn-accent" disabled>
-                Export Progress
+                <i class="fa fa-download"></i> Export Progress
             </button>
 
             <select id="filter-select" onchange="applyFilter()" disabled>
-                <option value="all">All Parts</option>
-                <option value="assembled">Assembled Only</option>
-                <option value="pending">Pending Only</option>
+                <option value="all"><i class="fa fa-list"></i> All Parts</option>
+                <option value="assembled"><i class="fa fa-check"></i> Assembled Only</option>
+                <option value="pending"><i class="fa fa-clock"></i> Pending Only</option>
             </select>
             <button id="reset-btn" onclick="resetAllStatus()" disabled>
-                Reset All
+                <i class="fa fa-undo"></i> Reset All
             </button>
             <button id="clear-storage-btn" onclick="clearAllStorage()">
-                Clear Storage
+                <i class="fa fa-trash-alt"></i> Clear Storage
             </button>
         </div>
 
         <div class="progress-box">
             <div class="progress-header">
-                <h4>Assembly Progress: <span id="overall-progress-text">0%</span> Complete</h4>
+                <h4><i class="fa fa-tasks"></i> Assembly Progress: <span id="overall-progress-text">0%</span> Complete</h4>
                 <div id="progress-details"></div>
             </div>
             <div class="progress-bar-container">
@@ -142,7 +143,7 @@
                 </div>
                 <div class="stat-item">
                     <span class="stat-value" id="total-quantity">0</span>
-                    <span class="stat-label">Total Quantity</span>
+                    <span class="stat-label">Total Qty</span>
                 </div>
                 <div class="stat-item">
                     <span class="stat-value" id="assembled-quantity">0</span>
@@ -153,24 +154,25 @@
 
         <div class="search-wrapper">
             <input type="text" id="search-input" placeholder="Search by Part Number or Description..." onkeyup="searchParts()" disabled />
-            <button class="clear-search-btn" id="clear-search-btn" onclick="clearSearch()" title="Clear search">&#10005;</button>
+            <button class="clear-search-btn" id="clear-search-btn" onclick="clearSearch()" title="Clear search"><i class="fa fa-times"></i></button>
         </div>
 
         <div id="bom-table-container">
             <table class="bom-table">
                 <thead>
                     <tr>
-                        <th>Part No.</th>
-                        <th>Description</th>
-                        <th>Qty Required</th>
-                        <th>Assembled Qty</th>
-                        <th>Status</th>
+                        <th><i class="fa fa-hashtag"></i> Part No.</th>
+                        <th><i class="fa fa-info-circle"></i> Description</th>
+                        <th><i class="fa fa-box"></i> Qty Required</th>
+                        <th><i class="fa fa-check-double"></i> Assembled Qty</th>
+                        <th><i class="fa fa-flag"></i> Status</th>
                     </tr>
                 </thead>
                 <tbody id="bom-table-body">
                     <tr>
                         <td colspan="5" class="empty-state">
-                            <div>Please upload a BOM file (CSV, XLSX, or PDF) to begin tracking.</div>
+                            <div><i class="fa fa-cloud-upload-alt"></i></div>
+                            <p>Upload a BOM file (CSV, XLSX, or PDF) to begin tracking</p>
                         </td>
                     </tr>
                 </tbody>

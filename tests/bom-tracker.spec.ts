@@ -47,7 +47,7 @@ test.describe('BOM Assembly Tracker', () => {
   test('page loads with correct title and empty state', async ({ page }) => {
     await expect(page).toHaveTitle('BOM Assembly Tracker');
     await expect(page.locator('h1')).toContainText('BOM Assembly Tracker');
-    await expect(page.locator('.empty-state')).toContainText('upload a BOM file');
+    await expect(page.locator('.empty-state')).toContainText('Upload a BOM file');
     await expect(page.locator('#search-input')).toBeDisabled();
     await expect(page.locator('#export-btn')).toBeDisabled();
     await expect(page.locator('#export-assembled-btn')).toBeDisabled();
