@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOM Assembly Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="auth-modal">
+        <div class="auth-modal-content">
+            <div class="auth-tabs">
+                <span class="auth-title">BOM Assembly Tracker</span>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form">
+                <h2>Login</h2>
+                <div class="auth-field">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" placeholder="e.g. rahul" required autocomplete="username">
+                </div>
+                <div class="auth-field">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Enter password" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="auth-btn">Login</button>
+                <p class="auth-switch">Don't have an account? <a href="#" id="show-signup">Create one</a></p>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="signup-form" class="auth-form" style="display:none;">
+                <h2>Create Account</h2>
+                <div class="auth-field">
+                    <label for="signup-username">Username</label>
+                    <input type="text" id="signup-username" placeholder="e.g. rahul" required>
+                </div>
+                <div class="auth-field">
+                    <label for="signup-display-name">Display Name</label>
+                    <input type="text" id="signup-display-name" placeholder="e.g. Rahul Kumar" required>
+                </div>
+                <div class="auth-field">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" placeholder="Choose a password" required minlength="4">
+                </div>
+                <div class="auth-field">
+                    <label for="signup-role">Role</label>
+                    <select id="signup-role">
+                        <option value="worker">Worker</option>
+                        <option value="manager">Manager</option>
+                    </select>
+                </div>
+                <button type="submit" class="auth-btn">Create Account</button>
+                <p class="auth-switch">Already have an account? <a href="#" id="show-login">Login</a></p>
+            </form>
+
+            <p class="auth-note">First time? Create an account. Your name will be recorded on parts you assemble.</p>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div class="container">
+        <div class="app-header">
+            <h1>BOM Assembly Tracker</h1>
+            <div class="app-userbar">
+                <span id="user-info" class="user-info" style="display:none;"></span>
+                <button id="logout-btn" class="btn btn-sm btn-secondary" style="display:none;">Logout</button>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="file-upload-btn" onclick="document.getElementById('file-upload').click()">
+                Upload BOM File (CSV, XLSX, PDF)
+            </button>
+            <input type="file" id="file-upload" accept=".csv, .xlsx, .pdf" multiple style="position: absolute; opacity: 0; left: -9999px;" />
+
+            <button id="export-btn" onclick="exportBOM('all')" disabled>
+                Export All
+            </button>
+            <button id="export-assembled-btn" onclick="exportBOM('assembled')" disabled>
+                Export Assembled
+            </button>
+            <button id="export-pending-btn" onclick="exportBOM('pending')" disabled>
+                Export Pending
+            </button>
+            <button id="export-changes-btn" onclick="exportChanges()" disabled>
+                Export Changes (Excel)
+            </button>
+
+            <button id="consolidated-export-btn" onclick="exportConsolidatedReport()" class="btn-accent" disabled>
+                Master Report
+            </button>
+
+            <button id="quick-share-btn" onclick="copyQuickSummary()" class="btn-accent" disabled>
+                Copy Summary
+            </button>
+
+            <button class="btn-import" onclick="document.getElementById('import-progress').click()" id="import-progress-btn" disabled>
+                Import Progress
+            </button>
+            <input type="file" id="import-progress" accept=".bomprogress" style="position: absolute; opacity: 0; left: -9999px;" />
+
+            <button id="export-snapshot-btn" onclick="exportProgressSnapshot()" class="btn-accent" disabled>
+                Export Progress
+            </button>
+
+            <select id="filter-select" onchange="applyFilter()" disabled>
+                <option value="all">All Parts</option>
+                <option value="assembled">Assembled Only</option>
+                <option value="pending">Pending Only</option>
+            </select>
+            <button id="reset-btn" onclick="resetAllStatus()" disabled>
+                Reset All
+            </button>
+            <button id="clear-storage-btn" onclick="clearAllStorage()">
+                Clear Storage
+            </button>
+        </div>
+
+        <div class="progress-box">
+            <div class="progress-header">
+                <h4>Assembly Progress: <span id="overall-progress-text">0%</span> Complete</h4>
+                <div id="progress-details"></div>
+            </div>
+            <div class="progress-bar-container">
+                <div id="progress-bar" class="progress-bar"></div>
+            </div>
+            <div class="progress-stats">
+                <div class="stat-item">
+                    <span class="stat-value" id="total-parts-count">0</span>
+                    <span class="stat-label">Total Parts</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="assembled-parts-count">0</span>
+                    <span class="stat-label">Assembled</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="pending-parts-count">0</span>
+                    <span class="stat-label">Pending</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="total-quantity">0</span>
+                    <span class="stat-label">Total Quantity</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="assembled-quantity">0</span>
+                    <span class="stat-label">Assembled Qty</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="search-wrapper">
+            <input type="text" id="search-input" placeholder="Search by Part Number or Description..." onkeyup="searchParts()" disabled />
+            <button class="clear-search-btn" id="clear-search-btn" onclick="clearSearch()" title="Clear search">&#10005;</button>
+        </div>
+
+        <div id="bom-table-container">
+            <table class="bom-table">
+                <thead>
+                    <tr>
+                        <th>Part No.</th>
+                        <th>Description</th>
+                        <th>Qty Required</th>
+                        <th>Assembled Qty</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="bom-table-body">
+                    <tr>
+                        <td colspan="5" class="empty-state">
+                            <div>Please upload a BOM file (CSV, XLSX, or PDF) to begin tracking.</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+    <!-- Application Scripts -->
+    <script src="firebase-config.js"></script>
+    <script src="auth.js"></script>
+    <script src="sync.js"></script>
+    <script src="app.js"></script>
+
+    <script>
+        document.getElementById('import-progress').addEventListener('change', function(e) {
+            if (e.target.files[0]) {
+                importProgressSnapshot(e.target.files[0]);
+                e.target.value = '';
+            }
+        });
+    </script>
+
+</body>
+</html>
